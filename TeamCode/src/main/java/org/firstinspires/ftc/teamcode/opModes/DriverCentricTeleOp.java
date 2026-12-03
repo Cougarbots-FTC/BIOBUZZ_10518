@@ -13,6 +13,8 @@ public class DriverCentricTeleOp extends OpMode {
     private MecanumDrive mecanumDrive;
 
     private Intake intake;
+
+    private GateServo gate;
 //    private PIDOuttake pidOuttake;
 
 
@@ -43,6 +45,7 @@ public class DriverCentricTeleOp extends OpMode {
 //        delivery = new Delivery(this);
         mecanumDrive = new MecanumDrive(this);
         intake = new Intake(this);
+        gate = new GateServo(this);
 //        pidOuttake = new PIDOuttake()
         outtake = new Outtake(this);
 
@@ -50,6 +53,7 @@ public class DriverCentricTeleOp extends OpMode {
 
     @Override
     public void loop() {
+        gate.teleOp(this);
         mecanumDrive.teleOp();
         intake.teleOp(this);
         outtake.teleOp(this);

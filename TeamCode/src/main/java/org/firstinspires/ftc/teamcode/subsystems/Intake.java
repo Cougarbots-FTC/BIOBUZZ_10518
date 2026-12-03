@@ -34,6 +34,7 @@ public class Intake {
             //this is the one that actually pushes the balls into the outtake
 //        intake_motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             intake_motor_inner.setDirection(DcMotorSimple.Direction.REVERSE);
+            intake_motor_outer.setDirection(DcMotorSimple.Direction.REVERSE);
 
         } catch (IllegalArgumentException e) {
             intake_motor_inner = null;
