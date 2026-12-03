@@ -31,19 +31,20 @@ public class FlowerServo {
     public void teleOp(OpMode opmode) {
 
         if(flower != null) {
-            if (driver2.dpad_up && !preUpArw) {
+                if (driver2.x && !preUpArw) {
 //            intake_motor.setVelocity(1350);
-                //negative and forwar
-                preUpArw = true;
-                if (flower.getPosition() == 1) {
-                    flower.setPosition(0);
-                } else if (flower.getPosition() == 0) {
+                    //negative and forward
+                    preUpArw = true;
+                    if (flower.getPosition() == 0) {
+                        flower.setPosition(0.4);
 
-                    flower.setPosition(1);
+                    } else {
+
+                        flower.setPosition(0);
+                    }
+                } else if(!driver2.x) {
+                    preUpArw = false;
                 }
-            } else if(!driver2.dpad_up) {
-                preUpArw = false;
-            }
 
 
 //        if(intake_motor_outer == null) {

@@ -40,12 +40,12 @@ public class GateServo {
 //            intake_motor.setVelocity(1350);
                 //negative and forward
                 prevLeftX = true;
-                if (gate.getPosition() == 0.4) {
-                    gate.setPosition(0);
-
-                } else if (gate.getPosition() == 0) {
-
+                if (gate.getPosition() == 0) {
                     gate.setPosition(0.4);
+
+                } else {
+
+                    gate.setPosition(0);
                 }
             } else if(!driver2.x) {
                 prevLeftX = false;
