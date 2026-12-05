@@ -1,64 +1,65 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-//import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
-
 public class GateServo {
-    private final Gamepad driver1, driver2;
-    public Servo gate  = null;
+    private static final double CLOSED_POS = 0.0;
+    private static final double OPEN_POS = 0.4;
 
-    boolean prevLeftX = false;
+    private final Gamepad driver1, driver2;
+    public Servo gate = null;
+
+    private boolean isOpen = false;
+    private boolean prevX = false;
 
     public GateServo(OpMode opmode) {
         driver1 = opmode.gamepad1;
         driver2 = opmode.gamepad2;
 
         HardwareMap hardwareMap = opmode.hardwareMap;
-        //temporary stuff in case of disconnect
         try {
             gate = hardwareMap.get(Servo.class, "gate");
-
-
         } catch (IllegalArgumentException e) {
             gate = null;
         }
     }
 
+    public void open() {
+        isOpen = true;
+        if (gate != null) {
+            gate.setPosition(OPEN_POS);
+        }
+    }
+
+    public void close() {
+        isOpen = false;
+        if (gate != null) {
+            gate.setPosition(CLOSED_POS);
+        }
+    }
+
+    public boolean isOpen() {
+        return isOpen;
+    }
+
     public void teleOp(OpMode opmode) {
-
-        if(gate != null) {
-            if (driver2.x && !prevLeftX) {
-//            intake_motor.setVelocity(1350);
-                //negative and forward
-                prevLeftX = true;
-                if (gate.getPosition() == 0) {
-                    gate.setPosition(0.4);
-
+        if (gate != null) {
+            if (driver2.x && !prevX) {
+                prevX = true;
+                if (isOpen) {
+                    close();
                 } else {
-
-                    gate.setPosition(0);
+                    open();
                 }
-            } else if(!driver2.x) {
-                prevLeftX = false;
+            } else if (!driver2.x) {
+                prevX = false;
             }
-
-
-//        if(intake_motor_outer == null) {
-//            opmode.telemetry.addData("Outer Intake: ", "DISCONNECTED");
-//        }
-
-//        opmode.telemetry.addData("Intake Velocity: ", intake_motor.getVelocity());
-//        opmode.telemetry.addData("Intake Voltage: ", intake_motor.getCurrent(CurrentUnit.AMPS));
-
+            opmode.telemetry.addData("Gate State", isOpen ? "OPEN" : "CLOSED");
+        } else {
+            opmode.telemetry.addData("Gate Servo", "DISCONNECTED");
         }
     }
 }
