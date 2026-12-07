@@ -4,6 +4,8 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.subsystems.*;
+//use cd %LOCALAPPDATA%\Android\Sdk\platform-tools
+//then adb connect 192.168.43.1:5555
 
 @TeleOp(name="driver centric teleop fsociety")
 public class DriverCentricTeleOp extends OpMode {
