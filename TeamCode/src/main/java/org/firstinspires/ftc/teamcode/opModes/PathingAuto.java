@@ -16,7 +16,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.subsystems.GateServo;
+//import org.firstinspires.ftc.teamcode.subsystems.GateServo;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 
@@ -25,7 +25,7 @@ public class PathingAuto extends OpMode {
     private Follower follower;
     private Intake intake;
     private Outtake outtake;
-    private GateServo gateServo;
+//    private GateServo gateServo;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startPose = poseFactory.of(56, 8, 90);
@@ -44,7 +44,7 @@ public class PathingAuto extends OpMode {
                 .setStart(() -> {
                     phaseTimer.reset();
                     feedingStarted[0] = false;
-                    gateServo.close();
+//                    gateServo.close();
                     outtake.turnOn();
                 })
                 .setExecute(() -> {
@@ -52,7 +52,7 @@ public class PathingAuto extends OpMode {
                     if (!feedingStarted[0] && outtake.getVelocity() >= minShootSpeed) {
                         feedingStarted[0] = true;
                         feedTimer.reset();
-                        gateServo.open();
+//                        gateServo.open();
                         intake.feedOuttake();
                     }
                 })
@@ -60,9 +60,9 @@ public class PathingAuto extends OpMode {
                         (feedingStarted[0] && feedTimer.seconds() >= 1.5)
                                 || phaseTimer.seconds() >= 4.0
                 )
-                .setEnd(() -> {
+                .setEnd(endCondition -> {
                     intake.turnOff();
-                    gateServo.close();
+//                    gateServo.close();
                     outtake.turnOff();
                 });
     }
@@ -83,8 +83,8 @@ public class PathingAuto extends OpMode {
 
         intake = new Intake(this);
         outtake = new Outtake(this);
-        gateServo = new GateServo(this);
-        gateServo.close();
+//        gateServo = new GateServo(this);
+//        gateServo.close();
     }
 
     @Override
