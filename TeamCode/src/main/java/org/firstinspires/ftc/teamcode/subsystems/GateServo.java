@@ -47,14 +47,14 @@ public class GateServo {
 
     public void teleOp(OpMode opmode) {
         if (gate != null) {
-            if (driver2.x && !prevX) {
+            if (driver2.dpad_up && !prevX) {
                 prevX = true;
                 if (isOpen) {
                     close();
                 } else {
                     open();
                 }
-            } else if (!driver2.x) {
+            } else if (!driver2.dpad_up) {
                 prevX = false;
             }
             opmode.telemetry.addData("Gate State", isOpen ? "OPEN" : "CLOSED");
