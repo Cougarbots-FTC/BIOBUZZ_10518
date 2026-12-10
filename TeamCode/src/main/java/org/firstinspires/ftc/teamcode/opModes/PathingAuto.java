@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opModes;
 
+import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
@@ -32,10 +33,25 @@ public class PathingAuto extends OpMode {
     private final Pose startPose = poseFactory.of(56, 8, 90);
     private final Pose shootPose = poseFactory.of(56, 14.6, 90);
 
+    private final Pose toShootFromBallsControl = poseFactory.of(11, 16, 0);
+
+    private final Pose toBallsControl = poseFactory.of(59, 13, 0);
+    private final Pose pickBalls = poseFactory.of(8.5, 7.9, 180);
+
     private Path startToShoot() {
         return line(startPose, shootPose).linear(startPose, shootPose);
     }
+    public Path shootToBalls() {
+        return Paths.curve(shootPose, toBallsControl, pickBalls).linear(shootPose, pickBalls);
+    }
 
+    public Path ballsToShoot() {
+        return Paths.curve(pickBalls, toShootFromBallsControl, shootPose).linear(pickBalls, shootPose);
+    }
+
+//    private Command intakeCommand() {
+//
+//    }
     private Command shootCommand() {
         ElapsedTime phaseTimer = new ElapsedTime();
         ElapsedTime feedTimer = new ElapsedTime();
@@ -71,7 +87,9 @@ public class PathingAuto extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 follow(follower, startToShoot()),
-                shootCommand()
+                shootCommand(),
+                follow(follower, shootToBalls()),
+                follow(follower, ballsToShoot())
         );
     }
 

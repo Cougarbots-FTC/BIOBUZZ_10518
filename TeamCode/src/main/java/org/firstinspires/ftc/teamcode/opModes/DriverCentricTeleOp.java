@@ -18,7 +18,7 @@ public class DriverCentricTeleOp extends OpMode {
     private Intake intake;
 
     private GateServo gate;
-//    private PIDOuttake pidOuttake;
+    private PIDOuttake pidOuttake;
 
 
     private Outtake outtake;
@@ -50,7 +50,7 @@ public class DriverCentricTeleOp extends OpMode {
         mecanumDrive = new MecanumDrive(this);
         intake = new Intake(this);
         gate = new GateServo(this);
-//        pidOuttake = new PIDOuttake()
+//        pidOuttake = new PIDOuttake(this);
         outtake = new Outtake(this);
 
     }

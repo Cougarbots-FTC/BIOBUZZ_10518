@@ -23,13 +23,14 @@ public class Intake {
         try {
             intake_motor_outer = hardwareMap.get(DcMotor.class, "outerIntakeMotor");
             intake_motor_outer.setDirection(DcMotorSimple.Direction.REVERSE);
+
         } catch (IllegalArgumentException e) {
             intake_motor_outer = null;
         }
 
         try {
             intake_motor_inner = hardwareMap.get(DcMotor.class, "innerIntakeMotor");
-            intake_motor_inner.setDirection(DcMotorSimple.Direction.REVERSE);
+//            intake_motor_inner.setDirection(DcMotorSimple.Direction.REVERSE);
         } catch (IllegalArgumentException e) {
             intake_motor_inner = null;
         }
