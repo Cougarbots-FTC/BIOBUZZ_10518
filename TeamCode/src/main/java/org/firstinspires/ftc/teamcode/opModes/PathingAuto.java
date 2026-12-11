@@ -13,11 +13,11 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-//import org.firstinspires.ftc.teamcode.subsystems.GateServo;
 import org.firstinspires.ftc.teamcode.subsystems.GateServo;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
@@ -30,17 +30,17 @@ public class PathingAuto extends OpMode {
     private GateServo gateServo;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose startPose = poseFactory.of(56, 8, 90);
+    private final Pose startPose = poseFactory.of(54, 8, 90);
     private final Pose shootPose = poseFactory.of(56, 14.6, 90);
 
     private final Pose toShootFromBallsControl = poseFactory.of(11, 16, 0);
-
     private final Pose toBallsControl = poseFactory.of(59, 13, 0);
     private final Pose pickBalls = poseFactory.of(8.5, 7.9, 180);
 
     private Path startToShoot() {
         return line(startPose, shootPose).linear(startPose, shootPose);
     }
+
     public Path shootToBalls() {
         return Paths.curve(shootPose, toBallsControl, pickBalls).linear(shootPose, pickBalls);
     }
@@ -49,9 +49,24 @@ public class PathingAuto extends OpMode {
         return Paths.curve(pickBalls, toShootFromBallsControl, shootPose).linear(pickBalls, shootPose);
     }
 
-//    private Command intakeCommand() {
-//
-//    }
+    private Command intakeForSeconds(double maxSeconds) {
+        ElapsedTime timer = new ElapsedTime();
+        return Command.build()
+                .setStart(() -> {
+                    timer.reset();
+                    intake.turnOn();
+                })
+                .setDone(() -> timer.seconds() >= maxSeconds)
+                .setEnd(endCondition -> intake.turnOff());
+    }
+
+    private Command driveAndIntakeCommand() {
+        return parallel(
+                follow(follower, shootToBalls()),
+                intakeForSeconds(3.0)
+        );
+    }
+
     private Command shootCommand() {
         ElapsedTime phaseTimer = new ElapsedTime();
         ElapsedTime feedTimer = new ElapsedTime();
@@ -74,8 +89,9 @@ public class PathingAuto extends OpMode {
                     }
                 })
                 .setDone(() ->
-                        (feedingStarted[0] && feedTimer.seconds() >= 1.5)
-                                || phaseTimer.seconds() >= 4.0
+                         //change these times
+                        (feedingStarted[0] && feedTimer.seconds() >= 5.0)
+                                || phaseTimer.seconds() >= 7.0
                 )
                 .setEnd(endCondition -> {
                     intake.turnOff();
@@ -88,8 +104,9 @@ public class PathingAuto extends OpMode {
         return sequential(
                 follow(follower, startToShoot()),
                 shootCommand(),
-                follow(follower, shootToBalls()),
-                follow(follower, ballsToShoot())
+                driveAndIntakeCommand(),
+                follow(follower, ballsToShoot()),
+                shootCommand()
         );
     }
 
