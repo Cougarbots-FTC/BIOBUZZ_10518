@@ -50,7 +50,7 @@ public class Intake {
             intake_motor_outer.setPower(OUTER_POWER);
         }
         if (intake_motor_inner != null) {
-            intake_motor_inner.setPower(-0.65);
+            intake_motor_inner.setPower(-INNER_POWER);
         }
     }
 
