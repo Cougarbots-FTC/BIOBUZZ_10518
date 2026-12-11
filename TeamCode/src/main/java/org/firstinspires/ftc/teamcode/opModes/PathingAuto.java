@@ -30,11 +30,13 @@ public class PathingAuto extends OpMode {
     private GateServo gateServo;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose startPose = poseFactory.of(54, 8, 90);
-    private final Pose shootPose = poseFactory.of(56, 14.6, 90);
+    private final Pose startPose = poseFactory.of(54, 8, 270);
+    private final Pose shootPose = poseFactory.of(56, 14.6, 270);
+
+    private final Pose parkPose = poseFactory.of(8, 98, 90);
 
     private final Pose toShootFromBallsControl = poseFactory.of(11, 16, 0);
-    private final Pose toBallsControl = poseFactory.of(59, 13, 0);
+    private final Pose toBallsControl = poseFactory.of(59, 18, 0);
     private final Pose pickBalls = poseFactory.of(8.5, 7.9, 180);
 
     private Path startToShoot() {
@@ -45,6 +47,9 @@ public class PathingAuto extends OpMode {
         return Paths.curve(shootPose, toBallsControl, pickBalls).linear(shootPose, pickBalls);
     }
 
+    public Path shootToPark() {
+        return Paths.curve(shootPose, toShootFromBallsControl, parkPose).linear(shootPose, parkPose);
+    }
     public Path ballsToShoot() {
         return Paths.curve(pickBalls, toShootFromBallsControl, shootPose).linear(pickBalls, shootPose);
     }
@@ -61,10 +66,18 @@ public class PathingAuto extends OpMode {
     }
 
     private Command driveAndIntakeCommand() {
-        return parallel(
-                follow(follower, shootToBalls()),
-                intakeForSeconds(3.0)
-        );
+        return Command.build()
+                .setStart(() -> {
+                    follower.follow(shootToBalls());
+                    intake.turnOn();
+                })
+                .setExecute(() -> {
+                    // Intake stays running continuously for the full path
+                })
+                .setDone(() -> !follower.isBusy())
+                .setEnd(endCondition -> {
+                    intake.turnOff();
+                });
     }
 
     private Command shootCommand() {
@@ -76,7 +89,7 @@ public class PathingAuto extends OpMode {
                 .setStart(() -> {
                     phaseTimer.reset();
                     feedingStarted[0] = false;
-                    gateServo.close();
+                    gateServo.open();
                     outtake.turnOn();
                 })
                 .setExecute(() -> {
@@ -106,7 +119,8 @@ public class PathingAuto extends OpMode {
                 shootCommand(),
                 driveAndIntakeCommand(),
                 follow(follower, ballsToShoot()),
-                shootCommand()
+                shootCommand(),
+                follow(follower, shootToPark())
         );
     }
 
