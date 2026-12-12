@@ -61,7 +61,7 @@ public class PathingAuto extends OpMode {
                     timer.reset();
                     intake.turnOn();
                 })
-                .setDone(() -> timer.seconds() >= maxSeconds)
+                .setDone(() -> timer.seconds() >= 3.0)
                 .setEnd(endCondition -> intake.turnOff());
     }
 
@@ -103,8 +103,8 @@ public class PathingAuto extends OpMode {
                 })
                 .setDone(() ->
                          //change these times
-                        (feedingStarted[0] && feedTimer.seconds() >= 5.0)
-                                || phaseTimer.seconds() >= 7.0
+                        (feedingStarted[0] && feedTimer.seconds() >= 4.0)
+                                || phaseTimer.seconds() >= 5.0
                 )
                 .setEnd(endCondition -> {
                     intake.turnOff();

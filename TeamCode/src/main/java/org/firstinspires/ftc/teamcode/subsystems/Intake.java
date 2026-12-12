@@ -38,10 +38,10 @@ public class Intake {
 
     public void turnOn() {
         if (intake_motor_outer != null) {
-            intake_motor_outer.setPower(OUTER_POWER);
+            intake_motor_outer.setPower(OUTER_POWER*.75);
         }
         if (intake_motor_inner != null) {
-            intake_motor_inner.setPower(-INNER_POWER);
+            intake_motor_inner.setPower(-INNER_POWER*.75);
         }
     }
 
